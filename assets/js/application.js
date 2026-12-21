@@ -1,5 +1,5 @@
 /* Configure the deployed Apps Script Web App URL in CONFIG below. */
-const CONFIG={SCRIPT_URL:"PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",MAX_FILE_MB:8,MAX_TOTAL_MB:18};
+const CONFIG={SCRIPT_URL:"https://script.google.com/macros/s/AKfycbxr7unO77Nj0nHpUp24ZJMe75iiLjQ64mXNnDJdd8kIIOsfbduHo7XBwdKRSDYXBg1-/exec",MAX_FILE_MB:8,MAX_TOTAL_MB:18};
 const form=document.getElementById('application-form'),steps=[...document.querySelectorAll('.form-step')],prev=document.getElementById('prev-btn'),next=document.getElementById('next-btn'),submit=document.getElementById('submit-btn');let current=0;
 const q=new URLSearchParams(location.search).get('programme');const pmap={sabbatical:'Sabbatical Programme',formators:'Formation of Formators',theology:'Theology',short:'Short Course'};if(q&&pmap[q])document.getElementById('programme').value=pmap[q];
 function val(n){return form.elements[n]?.value||''}function setHidden(id,hide){document.getElementById(id)?.classList.toggle('hidden',hide)}
