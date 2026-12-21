@@ -1,0 +1,1 @@
+document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const nav=document.querySelector('.site-header nav');if(!nav)return;nav.style.display=nav.style.display==='flex'?'none':'flex';nav.style.position='absolute';nav.style.top='72px';nav.style.right='15px';nav.style.background='#fff';nav.style.padding='18px';nav.style.flexDirection='column';nav.style.zIndex='10';});
