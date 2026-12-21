@@ -1,4 +1,3 @@
-
 /* =========================================================
    USFC NAMUGONGO ADMISSIONS
    Frontend-to-Google Apps Script Integration
@@ -8,7 +7,7 @@ const CONFIG = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxr7unO77Nj0nHpUp24ZJMe75iiLjQ64mXNnDJdd8kIIOsfbduHo7XBwdKRSDYXBg1-/exec",
   MAX_FILE_MB: 8,
   MAX_TOTAL_MB: 18,
-  SUBMISSION_TIMEOUT: 90000
+  SUBMISSION_TIMEOUT: 180000
 };
 
 const form = document.getElementById('application-form');
@@ -620,9 +619,8 @@ form.addEventListener('submit', async e => {
     // Listen for the backend response.
     handler = ev => {
 
-      // Accept messages only from our submission iframe.
-      if (ev.source !== frame.contentWindow) return;
-
+      // Apps Script replies from a nested Google frame, so we match
+      // on the message type and our random request token.
       if (
         ev.data?.type !== 'USFC_SUBMISSION_RESULT' ||
         ev.data.token !== token
